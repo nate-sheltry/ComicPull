@@ -147,7 +147,7 @@ def main():
                 }, file)
         return 1
     
-    # GetPullList(Username, Password)
+    GetPullList(Username, Password)
 
     if(len(issues) < 1):
         print("Nothing on Pull List this week.")
