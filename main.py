@@ -33,11 +33,11 @@ class Catalogue:
     def add_issues(self, issues):
         dct = {}
         for i in issues:
-            dct.append(i.name, i.date)
+            dct[i.name] = i.date
         self.downloaded_issues |= dct
         
     def issue(self, issue):
-        self.downloaded_issues.append(issue.name, issue.date)
+        self.downloaded_issues[issue.name] = issue.date
     
     def save(self):
         with open(self.file_dir, 'w') as file:
