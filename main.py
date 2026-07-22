@@ -97,7 +97,7 @@ def VerifyIssue(issue):
         for x in possibleYears:
             if(int(x) in [issue.year-1, issue.year, issue.year+1]):
                 yearIsTrue = True
-        return yearIsTrue and nameIsTrue
+    return yearIsTrue and nameIsTrue
     
 
 def RetrievePullList(_dir, username):
