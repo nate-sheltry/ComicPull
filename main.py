@@ -6,6 +6,7 @@ from desktop_notifier import DesktopNotifierSync
 from datetime import datetime
 import yaml
 from pathlib import Path
+import re
 
 CONFIG_DIR = "./config.yaml"
 NOTIFIER = DesktopNotifierSync("Comic Pull", Path(__file__).parent / "screenshot.png")
@@ -15,6 +16,10 @@ class Issue:
         self.name = name
         self.date = date
         self.image = cover_img
+        try:
+            self.year = datetime.fromtimestamp(float(date)).year
+        except:
+            self.year = datetime.now().year
     
     def __str__(self):
         return f"Name: {self.name}\t\tDate: {datetime.date(self.time)}"
@@ -83,9 +88,17 @@ def VerifyIssue(issue):
     items = os.listdir("./downloads")
     name = issue.name.replace("#","")
     parts = name.split(" ")
+    nameIsTrue = False
+    yearIsTrue = False
     for j in items:
         if(all(x in j for x in parts)):
-            return True
+            nameIsTrue = True
+        possibleYears = re.findall(r'(\d{4})', j)
+        for x in possibleYears:
+            if(int(x) in [issue.year-1, issue.year, issue.year+1]):
+                yearIsTrue = True
+        return yearIsTrue and nameIsTrue
+    
 
 def RetrievePullList(_dir, username):
     Path("./downloads").mkdir(exist_ok=True)
@@ -104,7 +117,7 @@ def RetrievePullList(_dir, username):
             text=True,
             bufsize=1,
         )
-        stdout, _ = process.communicate(f"1\n{i.name}\n1\n")
+        stdout, _ = process.communicate(f"1\n{i.name} ({i.year})\n1\n")
     downloaded = [];not_out = [];failed = []
     for i in issues:
         if(VerifyIssue(i)):
